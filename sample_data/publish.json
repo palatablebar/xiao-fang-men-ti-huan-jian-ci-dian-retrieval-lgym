@@ -1,0 +1,15 @@
+{
+  "revision": "east-catalog-update",
+  "effective": "2026-12-01T08:01:00Z",
+  "expected": "baseline",
+  "mode": "delta",
+  "rows": [
+    {
+      "id": "east-30",
+      "alias": "dc-30",
+      "family": "cl31",
+      "region": "east",
+      "priority": 20
+    }
+  ]
+}

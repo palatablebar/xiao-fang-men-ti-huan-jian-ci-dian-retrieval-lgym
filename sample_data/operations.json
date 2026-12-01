@@ -1,0 +1,347 @@
+{
+  "effective": "2026-12-01T00:00:00Z",
+  "request": {
+    "message": "ＤＣ－３０ 左开 华东",
+    "region": "east",
+    "width": 880,
+    "fire_rating": 60,
+    "at": "2026-12-01T08:00:00Z"
+  },
+  "degraded": {
+    "message": "从库房找个拉手",
+    "region": "east",
+    "width": 880,
+    "fire_rating": 90,
+    "at": "2026-12-01T08:00:00Z"
+  },
+  "channels": {
+    "door_plate": [
+      {
+        "id": "left",
+        "spelling": "左开",
+        "side": "left",
+        "precedence": 10
+      },
+      {
+        "id": "right",
+        "spelling": "右开",
+        "side": "right",
+        "precedence": 10
+      },
+      {
+        "id": "invalid-0",
+        "spelling": null,
+        "side": "left",
+        "precedence": 10
+      },
+      {
+        "id": "expired-feed-0",
+        "spelling": "左开",
+        "side": "left",
+        "precedence": 10,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-0",
+        "spelling": "左开",
+        "side": "left",
+        "precedence": 10
+      },
+      {
+        "id": "ambiguous-0",
+        "spelling": "左开",
+        "side": "left",
+        "precedence": 10,
+        "operation": "remove"
+      }
+    ],
+    "regional_glossary": [
+      {
+        "id": "east-30",
+        "alias": "dc-30",
+        "family": "cl30",
+        "region": "east",
+        "priority": 20
+      },
+      {
+        "id": "all-30",
+        "alias": "dc-30",
+        "family": "generic30",
+        "region": "*",
+        "priority": 99
+      },
+      {
+        "id": "east-40",
+        "alias": "dc-40",
+        "family": "cl40",
+        "region": "east",
+        "priority": 20
+      },
+      {
+        "id": "invalid-1",
+        "alias": null,
+        "family": "cl30",
+        "region": "east",
+        "priority": 20
+      },
+      {
+        "id": "expired-feed-1",
+        "alias": "dc-30",
+        "family": "cl30",
+        "region": "east",
+        "priority": 20,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-1",
+        "alias": "dc-30",
+        "family": "cl30",
+        "region": "east",
+        "priority": 20
+      },
+      {
+        "id": "ambiguous-1",
+        "alias": "dc-30",
+        "family": "cl30",
+        "region": "east",
+        "priority": 20,
+        "operation": "remove"
+      }
+    ],
+    "repair_intent": [
+      {
+        "id": "p-30",
+        "family": "cl30",
+        "model": "overhead",
+        "left_ok": true,
+        "right_ok": false,
+        "min_width": 700,
+        "max_width": 1000
+      },
+      {
+        "id": "p-31",
+        "family": "cl31",
+        "model": "concealed",
+        "left_ok": true,
+        "right_ok": true,
+        "min_width": 800,
+        "max_width": 940
+      },
+      {
+        "id": "invalid-2",
+        "family": null,
+        "model": "overhead",
+        "left_ok": true,
+        "right_ok": false,
+        "min_width": 700,
+        "max_width": 1000
+      },
+      {
+        "id": "expired-feed-2",
+        "family": "cl30",
+        "model": "overhead",
+        "left_ok": true,
+        "right_ok": false,
+        "min_width": 700,
+        "max_width": 1000,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-2",
+        "family": "cl30",
+        "model": "overhead",
+        "left_ok": true,
+        "right_ok": false,
+        "min_width": 700,
+        "max_width": 1000
+      },
+      {
+        "id": "ambiguous-2",
+        "family": "cl30",
+        "model": "overhead",
+        "left_ok": true,
+        "right_ok": false,
+        "min_width": 700,
+        "max_width": 1000,
+        "operation": "remove"
+      }
+    ],
+    "fitting_catalog": [
+      {
+        "id": "dc33-kit",
+        "profile": "p-30",
+        "model": "overhead",
+        "holes": 120,
+        "lead_hours": 4,
+        "quantity": 7
+      },
+      {
+        "id": "cl31-kit",
+        "profile": "p-31",
+        "model": "concealed",
+        "holes": 120,
+        "lead_hours": 2,
+        "quantity": 3
+      },
+      {
+        "id": "zero-stock",
+        "profile": "p-30",
+        "model": "overhead",
+        "holes": 120,
+        "lead_hours": 0,
+        "quantity": 0
+      },
+      {
+        "id": "invalid-3",
+        "profile": null,
+        "model": "overhead",
+        "holes": 120,
+        "lead_hours": 4,
+        "quantity": 7
+      },
+      {
+        "id": "expired-feed-3",
+        "profile": "p-30",
+        "model": "overhead",
+        "holes": 120,
+        "lead_hours": 4,
+        "quantity": 7,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-3",
+        "profile": "p-30",
+        "model": "overhead",
+        "holes": 120,
+        "lead_hours": 4,
+        "quantity": 7
+      },
+      {
+        "id": "ambiguous-3",
+        "profile": "p-30",
+        "model": "overhead",
+        "holes": 120,
+        "lead_hours": 4,
+        "quantity": 7,
+        "operation": "remove"
+      }
+    ],
+    "frame_certification": [
+      {
+        "id": "cert-a",
+        "part": "dc33-kit",
+        "rating": 60,
+        "certificate": "EN-DC33-26",
+        "status": "active"
+      },
+      {
+        "id": "cert-b",
+        "part": "cl31-kit",
+        "rating": 90,
+        "certificate": "EN-CL31-26",
+        "status": "active"
+      },
+      {
+        "id": "invalid-4",
+        "part": null,
+        "rating": 60,
+        "certificate": "EN-DC33-26",
+        "status": "active"
+      },
+      {
+        "id": "expired-feed-4",
+        "part": "dc33-kit",
+        "rating": 60,
+        "certificate": "EN-DC33-26",
+        "status": "active",
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-4",
+        "part": "dc33-kit",
+        "rating": 60,
+        "certificate": "EN-DC33-26",
+        "status": "active"
+      },
+      {
+        "id": "ambiguous-4",
+        "part": "dc33-kit",
+        "rating": 60,
+        "certificate": "EN-DC33-26",
+        "status": "active",
+        "operation": "remove"
+      }
+    ],
+    "spare_card": [
+      {
+        "id": "east-ops",
+        "region": "east",
+        "max_lead": 8,
+        "instruction": "核测铰链侧净空"
+      },
+      {
+        "id": "west-ops",
+        "region": "west",
+        "max_lead": 12,
+        "instruction": "核测门框净宽"
+      },
+      {
+        "id": "invalid-5",
+        "region": null,
+        "max_lead": 8,
+        "instruction": "核测铰链侧净空"
+      },
+      {
+        "id": "expired-feed-5",
+        "region": "east",
+        "max_lead": 8,
+        "instruction": "核测铰链侧净空",
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-5",
+        "region": "east",
+        "max_lead": 8,
+        "instruction": "核测铰链侧净空"
+      },
+      {
+        "id": "ambiguous-5",
+        "region": "east",
+        "max_lead": 8,
+        "instruction": "核测铰链侧净空",
+        "operation": "remove"
+      }
+    ]
+  },
+  "change": {
+    "channel": "regional_glossary",
+    "publication": {
+      "revision": "east-catalog-update",
+      "effective": "2026-12-01T08:01:00Z",
+      "expected": "baseline",
+      "mode": "delta",
+      "rows": [
+        {
+          "id": "east-30",
+          "alias": "dc-30",
+          "family": "cl31",
+          "region": "east",
+          "priority": 20
+        }
+      ]
+    },
+    "rollback": {
+      "revision": "baseline",
+      "expected": "east-catalog-update",
+      "effective": "2026-12-01T08:02:00Z"
+    },
+    "after": "2026-12-01T08:01:00Z",
+    "restored": "2026-12-01T08:02:00Z"
+  }
+}
