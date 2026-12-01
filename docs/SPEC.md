@@ -27,4 +27,19 @@
 
 `status=served` 表示已完成裁决。业务空集仍返回一份回执。`result.items` 为按业务顺序选出的对象，`result.reasons` 逐项说明排除或降级。缺失生效版本时返回 `unavailable`，写入遇到过期的 `expected` 返回 HTTP 409。
 
+### 铭牌缺失与推断标记
+
+请求消息中解析不出任何铭牌型号时，`door_plate` 起逐级把 `result.inferred=true` 透传到最终回单，且顶层给出 `certainty=inferred`（有铭牌路径为 `confirmed`）。该路径下：
+
+- 不依赖别名系列，`repair_intent` 按门宽、门向和现场耐火等级在全部有效系列内推断可装型号；
+- `fitting_catalog` 仍逐行核对型号、库存与孔距（容差 ±2），同型号不同孔距分开判断，对不上的条目以 `hole_spacing_mismatch` 进 `reasons`，不进候选；
+- 两个以上型号同时符合时全部保留在 `items` 中，按孔距偏差、交期、库存排序，不得只留第一个；
+- 即使候选交期满足 `spare_card` 策略，回单也只能签发 `action=manual_review`，且不写 `part`/`certificate` 确定字段，推断型号不得以确定型号入单，`reasons.inference=inferred_without_nameplate` 标明依据。
+
+有铭牌的确认路径中，交期达标的合格件同样全部保留在 `items`，首个候选额外写入 `part` 与 `certificate` 作为主签发件。
+
+### 孔距晚到与重启复现
+
+孔距等现场记录晚到时，用更新后的请求重新提交（或调用 `Registry.recheck`）即按新记录对原单重判，不读取、不覆盖任何历史结论；旧回执仍可凭 `receipt` 回查。所有结论、来源版本、上游指纹和待核依据都保存在 SQLite 中，服务重启后回执内容与重判结果保持一致。
+
 样例中混入缺字段、空区间和同 ID 上下游冲突。查询使用干净的有效行，隔离内容可通过来源历史回查。

@@ -16,6 +16,7 @@ def candidate_quality(entry, model, hole_spacing):
 
 def evaluate(rows, request, upstream, at):
     source = upstream['repair_intent']
+    inferred = bool(source.get('inferred'))
     desired = count(request, 'holes', 120, lower=20, upper=500)
     ranked, details = [], {}
     reasons = dict(source['reasons'])
@@ -30,4 +31,4 @@ def evaluate(rows, request, upstream, at):
             ranked.append(order)
             details[entry['id']] = {'holes': entry['holes'], 'lead_hours': entry['lead_hours']}
     return outcome([entry[-1] for entry in sorted(ranked)], reasons=reasons, details=details,
-                   rating=source['rating'])
+                   rating=source['rating'], inferred=inferred)

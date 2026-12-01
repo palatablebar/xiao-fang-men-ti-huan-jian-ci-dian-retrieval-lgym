@@ -18,6 +18,7 @@ def current_certificates(rows, minimum):
 
 def evaluate(rows, request, upstream, at):
     candidates = upstream['fitting_catalog']
+    inferred = bool(candidates.get('inferred'))
     certificates = current_certificates(rows, candidates['rating'])
     reasons = dict(candidates['reasons'])
     approved = []
@@ -29,4 +30,5 @@ def evaluate(rows, request, upstream, at):
         approved.append(part)
         evidence[part] = certificates[part]
     return outcome(approved, reasons=reasons, certificates=evidence,
-                   details={part: candidates['details'][part] for part in approved})
+                   details={part: candidates['details'][part] for part in approved},
+                   inferred=inferred)

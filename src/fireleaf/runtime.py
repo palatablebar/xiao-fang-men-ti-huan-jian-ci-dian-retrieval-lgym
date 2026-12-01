@@ -246,12 +246,22 @@ class Registry:
                               'quarantined': len(json.loads(revision['rejected']))})
                 context[channel] = result
         decision = {'status': 'served', 'at': at, 'trace': trace, 'result': result}
+        decision['certainty'] = 'inferred' if result.get('inferred') else 'confirmed'
         if retain:
             decision['receipt'] = uuid.uuid4().hex
             with self.write() as connection:
                 connection.execute('INSERT INTO decisions VALUES(?,?,?)',
                                    (decision['receipt'], utc_now(), canonical(decision)))
         return decision
+
+    def recheck(self, request, *, at=None):
+        """孔距等现场记录晚到时，按新记录对原单重新裁决；不读取任何历史结论缓存。"""
+        if not isinstance(request, dict):
+            raise ValueError('request must be a JSON object')
+        renewed = dict(request)
+        if at is not None:
+            renewed['at'] = at
+        return self.decide(renewed)
 
     def receipt(self, identifier):
         with closing(self.connect()) as connection:

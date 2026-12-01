@@ -22,6 +22,7 @@ def resolve_alias(rules, region):
 
 def evaluate(rows, request, upstream, at):
     marked = upstream['door_plate']
+    inferred = bool(marked.get('inferred'))
     region = text(request, 'region')
     dictionary = collect_dictionary(rows, region)
     families, evidence = [], {}
@@ -35,4 +36,5 @@ def evaluate(rows, request, upstream, at):
             reasons[plate] = 'alias_unknown'
         else:
             reasons[plate] = 'alias_ambiguous'
-    return outcome(dict.fromkeys(families), reasons=reasons, side=marked['side'], evidence=evidence)
+    return outcome(dict.fromkeys(families), reasons=reasons, side=marked['side'],
+                   evidence=evidence, inferred=inferred)

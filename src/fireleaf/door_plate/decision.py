@@ -38,6 +38,8 @@ def evaluate(rows, request, upstream, at):
     plates, spans = parse_plate(message)
     side, issue = door_hand(message, rows)
     reasons = {'hand': issue} if issue else {}
-    if not plates:
+    inferred = not plates
+    if inferred:
+        # 铭牌被油漆覆盖或缺失：只能凭门宽/耐火等级/孔距推断，不能当作确定型号。
         reasons['plate'] = 'no_model_number'
-    return outcome(plates, reasons=reasons, side=side, spans=spans)
+    return outcome(plates, reasons=reasons, side=side, spans=spans, inferred=inferred)
